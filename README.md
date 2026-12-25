@@ -10,12 +10,18 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) in a WebGL-capable browser. Windows users can substitute `py -m` for `python3 -m`. Stop the server with Ctrl+C. There is no build step. Internet access is needed to load Three.js 0.160.0 and OrbitControls from jsDelivr. Test the classroom connection before presenting.
 
+## Inspect the mechanism
+
+- Use **Overview**, **Hinge**, **Top**, **Front**, **Side** or **Latch** to aim the camera. Drag to orbit. **Part labels** and **Dimensions** switch between component names and sizes.
+- Drag **Manual angle** to pause and position the panels. The preview shows spring torque and power at that angle. At 45° with the default Sun direction, each panel produces 8.66 W. The graphs retain the simulated motion.
+- **Exploded view** separates the panels, pins and springs for inspection. The offsets are illustrative. Choose **Return to simulation** to restore the previous pose. If the run was moving, use **Resume**. The guided tour uses its own demonstration poses.
+
 ## A three-minute demonstration
 
 1. Start **Guided tour**. Point out the orange restraint at the free edge, then the pin and gold spring. The tour pauses the run and uses illustrative poses. Readouts remain attached to the paused run. Exit returns to the simulation.
 2. Choose **Normal**, then **0.1×** for a slow demonstration. Press **Release panels** to clear the burn wires. The yellow arrow points toward the Sun. The cyan arc shows opening torque as a fraction of its starting value. Watch it shrink even as the panel gains speed.
 3. Pause during motion. **Step** advances one millisecond and leaves playback paused. **How it works** substitutes current numbers into the equations. Resume and compare the saved impact speed with the zero speed after locking.
-4. Choose **Top view**. Tilt the Sun to 60°. Each deployed panel produces half its face-on power. Drag to orbit and scroll or pinch to zoom.
+4. Choose **Top**. Tilt the Sun to 60°. Each deployed panel produces half its face-on power. Drag to orbit and scroll or pinch to zoom.
 5. Compare **No damping** with **Normal**. Removing damping raises impact energy from about 20 to 45 mJ per panel. Then release **Weak spring**. Its starting torque is only 0.01178 N·m against 0.012 N·m of friction.
 6. To show a *partway* stall, start from Normal, open **Hinge settings** and set friction to 0.021 N·m and damping to 0.006 N·m·s/rad. The panels open to about 74.85° before stopping.
 

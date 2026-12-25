@@ -56,6 +56,48 @@ details[open] summary:after{transform:rotate(225deg)}
 @media(max-height:820px) and (min-width:901px){#preset button{padding:10px 8px}#right section{padding:12px 0}.metric{padding:4px 0}.chart canvas{height:8.8vh}.metric:has(#angle),.metric:has(#power){padding:8px;margin:0 0 4px}#right h2{margin-bottom:8px}}
 @media(max-width:1120px){#preset button{gap:7px}#preset small{font-size:11px}}
 @media(max-width:900px){#preset button{padding:10px}#left section{padding:15px 0}#tour{font-size:clamp(10px,2.6vw,13px)}}
+body{--line:#28405a;--orange:#4ddacc;--muted:#a3b8ce;background:#0b192a;color:#edf6ff}
+header,aside,.mobile{background:#0e2035}
+header{height:62px}main{height:calc(100dvh - 62px);grid-template-columns:clamp(248px,19vw,300px) 1fr clamp(273px,22vw,338px)}
+aside:first-child{border-right:1px solid var(--line)}aside:last-child{border-left:1px solid var(--line)}
+.logo{color:#53e2d2;background:#18334a}h2 svg,#tune svg,#preset .on svg{color:#57dbce;stroke:#57dbce}
+button,.group,#tour{color:#d9e8f9;background:#152b44;border-color:#304962}
+button:hover,#tour:hover,#tourNav button:hover{background:#244161}
+nav button{background:transparent}nav .on,#tour{color:#63e6d6}
+#stage{background:radial-gradient(ellipse at 55% 45%,#193554,#08162a 65%,#040e1d)}
+#preset button{border-radius:9px;background:#12273e;padding:10px;gap:8px}#preset button:hover{border-color:#557592}
+#preset button.on{background:#11383f;border-color:#45cdbd;box-shadow:none}
+#preset svg{stroke:#9bb4cf}#preset button:after{border-color:#758fa8}
+#preset .on:after{background:#53dfca;box-shadow:inset 0 0 0 2px #11383f;border-color:#53dfca}
+#release,.primary,#tourNav button:last-child{background:#51decb;color:#071c27;box-shadow:none;font-weight:700}
+#release:hover,.primary:hover{background:#80f2e4}
+#speeds .on,.group button:hover,#cams .on,#cams button:hover{background:#204662;color:#7af5e5}
+.metric{color:#b8cce1}.value{color:#eff6ff}
+.metric:has(#angle),.metric:has(#power){background:#162f48}
+#angle{color:#62ecda}#power,.custom summary:before{color:#ffce6e}
+#state{background:#223f5b;color:#bedcff}#state[data-s=Latched]{color:#72eed9;background:#12413f}
+#keys span:before{border-color:#9abddc}
+#caption{background:#0b1c30e8;border-color:#35506a;padding:13px 16px;border-radius:10px}
+#caption b:before{background:#52dfca;box-shadow:0 0 0 4px #53ebd620}
+#cams{top:16px}#cams button{padding:9px clamp(6px,.8vw,15px)}
+#info,article{background:#0c1d31;color:#eff6ff}article{background:#122a43}article p{color:#b6cde3}code,a{color:#64e8d5}
+input{background:linear-gradient(to right,var(--orange) var(--v),#304961 var(--v));accent-color:#57dfcd}
+#progress{height:5px;background:#27415b;border-radius:10px;margin:5px 0 10px;overflow:hidden}
+#progress div{height:100%;background:#4bddc9}
+#stage>canvas{z-index:-2}
+#labels{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+#options{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;position:absolute;top:68px;left:0;right:0}
+#options label{font-size:12px;display:flex;align-items:center;gap:6px;margin:0;cursor:pointer;padding:6px 9px;background:#0c1e32f0;border-radius:6px;color:#d1e5f7}
+#options input{appearance:auto;height:14px;width:14px;margin:0}
+#inspect label{margin:0}#inspect small{display:flex;justify-content:space-between;margin-top:6px}#inspect button{width:100%;margin-top:10px}
+#inspect output{color:#6ce7d5}
+#left section{padding:clamp(13px,2vh,22px) 0}
+#hint{margin-top:9px}#legend{margin-bottom:10px}
+#tip{background:#dcefff;color:#0d2637}
+@media(min-width:901px) and (max-height:830px){#preset button{padding:7px}#left section{padding:11px 0}#left h2{margin-bottom:10px}#sunInput label{margin-bottom:12px}#tune summary{padding:12px 0}#release{padding:12px}}
+@media(max-width:1100px){#cams button{font-size:11px;padding:8px 6px}}
+@media(max-width:900px){header{height:98px}main{height:calc(100dvh - 150px)}#options{top:58px;gap:3px}#options label{font-size:11px;padding:6px}#cams button{padding:8px 5px}#caption{padding:9px 12px}}
+@media(max-width:365px){#cams button{padding:8px 3px;font-size:10px}#options label{padding:4px}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script></head>
 <body><header><h1><svg class="logo" viewBox="0 0 32 32" stroke="currentColor" fill="none" stroke-width="2"><path d="M16 2 29 9v14l-13 7L3 23V9zM3 9l13 7 13-7M16 16v14M10 6l13 7v13M9 26V13l13-7"/></svg>Spring-Driven Deployable Solar Panel Hinge</h1>
@@ -64,17 +106,19 @@ details[open] summary:after{transform:rotate(225deg)}
 <aside id="left"><section><h2>Choose a scenario</h2>
 <div id="preset">
 <button><svg viewBox="0 0 40 32"><path d="M4 26H35M5 25L27 5M14 26A10 10 0 0 0 11 19M30 20V6H17"/></svg><span>Normal<small>Full deployment</small></span></button>
-<button><svg viewBox="0 0 40 32"><path d="M4 26H35M5 23L32 17M18 4V14M13 9L18 14 23 9"/></svg><span>Weak spring<small>High friction stops motion</small></span></button>
+<button><svg viewBox="0 0 40 32"><path d="M4 26H35M5 23L32 17M18 4V14M13 9L18 14 23 9"/></svg><span>Weak spring<small>High friction · stalls</small></span></button>
 <button><svg viewBox="0 0 40 32"><path d="M4 26H35M5 25V4M12 5L8 11H16L12 17M20 19Q29 15 31 7M25 10L31 6 34 12"/></svg><span>No damping<small>Harder latch impact</small></span></button>
 </div></section><section>
 <button id="release" class="primary" data-icon="play">Release panels</button>
 <div class="row actions"><button id="pause" data-icon="pause">Pause</button><button id="reset" data-icon="reset">Reset</button><button id="step" data-icon="step">Step</button></div>
 <div style="font-size:13px">Playback speed</div><div id="speeds" class="group"><button>1×</button><button class="on">0.25×</button><button>0.1×</button></div></section>
+<section id="inspect"><label data-tip="Move the wings by hand. Higher angles open the panels farther without changing the recorded run."><span class="row">Manual angle <output id="deg">0°</output></span><input id="manual" type="range" min="0" max="90" step=".1" value="0"><small><span>0° folded</span><span>90° open</span></small></label><button hidden id="return">Return to simulation</button></section>
 <section><div id="sunInput"></div><details id="tune"><summary data-icon="sliders">Hinge settings</summary><small>Changing these resets the motion.</small><div id="ranges"></div></details></section></aside>
-<div id="stage"><div class="group" id="cams"><button class="on">Whole satellite</button><button>Hinge close-up</button><button>Top view</button></div>
+<div id="stage"><div class="group" id="cams"><button class="on">Overview</button><button>Hinge</button><button>Top</button><button>Front</button><button>Side</button><button>Latch</button></div>
+<svg id="labels" aria-hidden="true"></svg><div id="options"><label><input type="checkbox" checked id="names">Part labels</label><label><input type="checkbox" id="dims">Dimensions</label><label><input type="checkbox" id="explode">Exploded view</label></div>
 <div id="bottom"><div id="legend"><span data-icon="sun">Sun direction</span><span data-icon="torque">Spring torque</span></div><div id="caption" aria-live="polite"></div><div id="hint"><span data-icon="mouse">Drag to orbit</span> <span data-icon="zoom">Scroll or pinch to zoom</span></div></div>
 <div id="info" hidden></div></div>
-<aside id="right"><section><h2 data-icon="pulse" style="justify-content:flex-start;margin-bottom:10px">Live data <small style="margin-left:auto">Per panel</small></h2><div id="metrics"></div></section>
+<aside id="right"><section><h2 data-icon="pulse" style="justify-content:flex-start;margin-bottom:10px"><span id="dataTitle">Live data</span> <small style="margin-left:auto">Per panel</small></h2><div id="progress" data-tip="Fraction of the 90° travel completed. A full bar means the panel is open."><div></div></div><div id="metrics"></div></section>
 <section><h2 data-icon="graph">Motion graphs</h2><div id="keys"><span>Live</span><span>Predicted</span></div>
 <div class="chart">Angle <small>(°) vs time (s)</small><canvas></canvas></div>
 <div class="chart">Angular velocity <small>(rad/s) vs time (s)</small><canvas></canvas></div>
@@ -151,8 +195,68 @@ scene.add(new T.HemisphereLight(0xebf6ff,0x98b1da,1.55));
 for(let [x,y,z,i] of [[-3,5,2,2.3],[2,1,-3,2],[-2,-1,4,.45]]){let l=new T.DirectionalLight(0xffffff,i);l.position.set(x,y,z);scene.add(l)}
 for(let i=0;i<3;i++){let g=new T.BufferGeometry(),arr=[];for(let j=0;j<12000/(i+1)**2;j++)arr.push(...new V().randomDirection().multiplyScalar(3300).toArray());g.setAttribute('position',new T.Float32BufferAttribute(arr,3));scene.add(new T.Points(g,new T.PointsMaterial({size:.85+i*.58,sizeAttenuation:false,color:0xd7e6ff,transparent:true,opacity:.45+i*.2})))}
 const parts=Array.from({length:8},()=>[]),metal=0xb9c6d3,dark=0x28354a,gold=0xeaa743,black=0x101829;
+let manual=null,spread=false;
+const overlays=$('labels'), explodedParts=[];
+function separate(on){
+ spread=on;$('explode').checked=on;
+ for(let [mesh,base,offset] of explodedParts)mesh.position.copy(base).addScaledVector(offset,on?1:0);
+ arc.position.y=on?91:52;
+}
+function leavePreview(){
+ manual=null;const wasSpread=spread;separate(false);if(wasSpread&&view===0)camera(0);$('return').hidden=true;
+}
+function inspect(){
+ endTour();hideSides();running=false;tab=0;$('info').hidden=true;mark('nav',0);
+ manual=+$('manual').value*D;
+ separate($('explode').checked);$('return').hidden=false;
+ if(spread)camera(0);update()
+}
+$('manual').oninput=inspect;
+$('explode').onchange=()=>{if(!$('explode').checked&&Math.abs(a.x-+$('manual').value*D)<.001){leavePreview();update()}else inspect()};
+$('dims').onchange=()=>{if($('dims').checked){$('names').checked=false;camera(0)}};$('names').onchange=()=>{if($('names').checked)$('dims').checked=false};
+$('return').onclick=()=>{leavePreview();update()};
+let prevKey='';
+function annotate(){
+ const w=stage.clientWidth,h=stage.clientHeight,dim=$('dims').checked;
+ const key=[w,h,$('bottom').offsetHeight,cam.position.toArray(),controls.target.toArray(),manual,a.x,a.state,view,dim,spread,tour,tab,$('names').checked].join('|');
+ if(key===prevKey)return;prevKey=key;
+ overlays.innerHTML='';
+ if(tour>=0||tab||(!$('names').checked&&!dim)||h<390)return;
+ const proj=v=>{let p=v.clone().project(cam);return [w*(1+p.x)/2,h*(1-p.y)/2,p.z]};
+ let items=[],left=w*.025,right=w-left;
+ const point=(pos,name,side,frac)=>{let [x,y,z]=proj(pos);if(z<1&&z>-1&&x>0&&x<w&&y>0&&y<h)items.push({x,y,name,side,frac})};
+ const wing=(i,x,y)=>wings[i].pivot.localToWorld(new V(x,y-(spread?43:0),wings[i].s*2.6));
+ const compact=w<510||h<570;
+ if(dim){
+   point(new V(-170,0,0),'Body · 340.5 × 100 × 100 mm',0,.17);
+   point(wing(0,40,-50),'Panel · 300 × 100 mm',1,.81);
+ }else if(view===1||view===5){
+   point(new V(-63,58,54),'Torsion spring',0,.19);
+   point(new V(-101,60,56),'Latch tab',0,.7);
+   point(new V(-30,52,54),'Hinge pin',1,.29);
+   point(new V(0,52,54),'Knuckles',1,.77);
+ }else{
+   point(new V(-170,0,0),'CubeSat',0,.62);
+   point(wing(0,42,-50),'Panel A',1,.65);
+   point(new V(-64,spread?96:58,54),'Torsion spring',0,.11);
+   if(!compact){
+     point(new V(60,55,54),'Damper',1,.17);
+     if(wires[0].visible)point(new V(0,-43,59),'Burn wire',1,.94);
+     else if((manual??a.x)>1.05||cam.position.z<0)point(wing(1,20,-75),'Panel B',0,.36);
+     if(spread)point(new V(-194,52,54),'Hinge pin',0,.94)
+   }
+ }
+ const top=108,low=h-$('bottom').offsetHeight-34;
+ if(low-top<95)return;
+ overlays.innerHTML=items.map(({x,y,name,side,frac})=>{
+  const Y=top+(low-top)*frac,W=name.length*(compact?5.7:6.2)+18,X=side?right-W:left,edge=side?X:X+W;
+  return `<path d="M${x},${y} L${edge},${Y}" stroke="#adcbe0" opacity=".74" fill="none"/><circle cx="${x}" cy="${y}" r="3.5" fill="#63f8e4" stroke="#123748"/><rect x="${X}" y="${Y-12}" width="${W}" height="24" rx="5" fill="#091a2df5" stroke="#38546c"/><text x="${X+W/2}" y="${Y+4}" font-family="Arial" font-size="${compact?10:11.5}" font-weight="600" text-anchor="middle" fill="#eff8ff">${name}</text>`
+ }).join('')
+}
+
 let part=0;
-function add(parent,geo,color,x,y,z){let mat=new T.MeshStandardMaterial({color,metalness:.34,roughness:.62});let m=new T.Mesh(geo,mat);parent.add(m);m.position.set(x,y,z);parts[part].push(mat);return m}
+function add(parent,geo,color,x,y,z){let mat=new T.MeshStandardMaterial({color,metalness:.34,roughness:.62});let m=new T.Mesh(geo,mat);parent.add(m);m.position.set(x,y,z);parts[part].push(mat);
+ if(part===1||part===4||(part===3&&geo.parameters.height===308))explodedParts.push([m,m.position.clone(),part===1?new V(0,-43,0):part===3?new V(-68,0,0):new V(0,39,0)]);return m}
 const box=(o,x,y,z,w,h,d,c)=>add(o,new T.BoxGeometry(w,h,d),c,x,y,z);
 function rod(o,a,b,r,c,r2=r){let u=new V(...a),v=new V(...b),dir=v.clone().sub(u),mid=u.add(v).multiplyScalar(.5),m=add(o,new T.CylinderGeometry(r2,r,dir.length(),24),c,...mid.toArray());m.quaternion.setFromUnitVectors(new V(0,1,0),dir.normalize());return m}
 function line(o,points,r,c){return add(o,new T.TubeGeometry(new T.CatmullRomCurve3(points.map(v=>new V(...v))),points.length*2,r,8),c,0,0,0)}
@@ -181,7 +285,7 @@ for(let s of [-1,1]){
  for(let j=0;j<8;j++)rod(scene,[169*s,29*Math.cos(j*Math.PI/4),29*Math.sin(j*Math.PI/4)],[170.24*s,29*Math.cos(j*Math.PI/4),29*Math.sin(j*Math.PI/4)],1.3,metal)
 }
 const wings=[],wires=[],tabs=[],coils=[];
-for(let s of [-1,1]){
+for(let s of [1,-1]){
  const pivot=new T.Group();pivot.position.set(0,52,54*s);scene.add(pivot);wings.push({s,pivot});
  part=1;box(pivot,0,-50,0,300,100,3,metal);box(pivot,0,-50,s*1.6,294,94,.5,black);
  for(let i=0;i<12;i++)for(let j=0;j<4;j++){
@@ -232,14 +336,14 @@ function pose(x){
    pos.needsUpdate=true;coil.geometry.computeVertexNormals()
  }
  for(let {s,pivot} of wings)pivot.rotation.x=-s*x;
- wires.forEach(w=>w.visible=tour>=0?tour<5:['Stowed','Releasing'].includes(a.state));
+ wires.forEach(w=>w.visible=manual!==null?false:tour>=0?tour<5:['Stowed','Releasing'].includes(a.state));
  tabs.forEach(m=>m.position.y=x===H?58:62);
  arc.scale.setScalar(torque(x)/torque(0));sun.setDirection(new V(Math.sin(p.s),Math.cos(p.s),0));
 }
-const views=[[[0,0,0],[-.92,.78,1],745],[[-68,49,52],[-.48,.7,1],173],[[0,0,0],[0,1,.00001],870]];
+const views=[[[0,0,0],[-.92,.78,1],745],[[-68,49,52],[-.48,.7,1],173],[[0,0,0],[0,1,.00001],870],[[0,0,0],[-1,.03,0],620],[[0,0,0],[0,.05,1],670],[[-101,55,55],[-.25,1,.57],143]];
 let view=0;
 function camera(i,custom){
- view=i;let [target,dir,d]=custom||views[i];controls.target.fromArray(target);cam.position.copy(controls.target).addScaledVector(new V(...dir).normalize(),d*Math.max(d>600?1.04:1,1.01/cam.aspect));controls.update();mark('#cams',i)
+ view=i;let [target,dir,d]=custom||views[i];controls.target.fromArray(target);cam.position.copy(controls.target).addScaledVector(new V(...dir).normalize(),d*(d>600?(spread?1.32:1.11):1)*Math.max(d>600?1.04:1,1.01/cam.aspect));controls.update();mark('#cams',i)
 }
 function resize(){let w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h);cam.aspect=w/h;cam.setViewOffset(w,h,0,Math.round(h*.045),w,h);cam.updateProjectionMatrix();if(view>=0)camera(view);else if(tour>=0)tourPage();draw()}
 controls.addEventListener('start',()=>{view=-1;mark('#cams',-1)})
@@ -250,13 +354,13 @@ function draw(){
  let W=el.clientWidth,Ht=el.clientHeight;if(!W)return;
  el.width=W*2;el.height=Ht*2;let c=el.getContext('2d');c.scale(2,2);
  let maxX=i===2?90:end,maxY=[90,peak,Math.ceil(torque(0)*100)/100][i],l=i===2?43:28,r=W-13,b=Ht-20,t=8;
- c.font='11px Arial';c.fillStyle='#5b697d';c.textAlign='right';
+ c.font='11px Arial';c.fillStyle='#b2c7df';c.textAlign='right';
  for(let j=0;j<=4;j++){
- let y=b-(b-t)*j/4,x=l+(r-l)*j/4;c.strokeStyle='#dde3eb';c.beginPath();c.moveTo(l,y);c.lineTo(r,y);c.moveTo(x,b);c.lineTo(x,t);c.stroke();
+ let y=b-(b-t)*j/4,x=l+(r-l)*j/4;c.strokeStyle='#29435c';c.beginPath();c.moveTo(l,y);c.lineTo(r,y);c.moveTo(x,b);c.lineTo(x,t);c.stroke();
  if(j%2===0){c.fillText(+(maxY*j/4).toFixed(3),l-6,y+4);c.textAlign='center';c.fillText(+(maxX*j/4).toFixed(2),x,b+15);c.textAlign='right'}
  }
  for(let pred of [true,false]){
- let data=pred?forecast.data:history,ink=['#e85c1a','#246bc9','#078679'][i];c.strokeStyle=c.fillStyle=ink;c.globalAlpha=pred?.63:1;c.lineWidth=pred?1.6:2.4;c.setLineDash(pred?[5,4]:[]);c.beginPath();let x,y;
+ let data=pred?forecast.data:history,ink=['#56ecda','#80baff','#ffcd6a'][i];c.strokeStyle=c.fillStyle=ink;c.globalAlpha=pred?.63:1;c.lineWidth=pred?1.6:2.4;c.setLineDash(pred?[5,4]:[]);c.beginPath();let x,y;
  for(let [time,angle,w] of data){x=l+(r-l)*(i===2?angle/D:time)/maxX;y=b-(b-t)*[angle/D,w,torque(angle)][i]/maxY;c.lineTo(x,y)}
  c.stroke();if(!pred){c.beginPath();c.arc(x,y,3.4,0,7);c.fill()}
  }
@@ -283,35 +387,42 @@ function tourPage(){
 function endTour(){if(tour<0)return;tour=-1;parts.flat().forEach(m=>m.emissive.set(0));arc.visible=sun.visible=true;$('hint').innerHTML=icon('mouse')+'Drag to orbit '+icon('zoom')+'Scroll or pinch to zoom';camera(0);update()}
 function mark(sel,i){all(sel+' button').forEach((e,j)=>{e.classList.toggle('on',i===j);e.setAttribute('aria-pressed',i===j)})}
 function hideSides(){all('aside').forEach(e=>e.classList.remove('open'))}
-function page(i){endTour();hideSides();tab=i;mark('nav',i);$('info').hidden=!i;$('info').scrollTop=0;update()}
+function page(i){leavePreview();endTour();hideSides();tab=i;mark('nav',i);$('info').hidden=!i;$('info').scrollTop=0;update()}
 all('nav button').forEach((el,i)=>el.onclick=()=>{page(i===3?0:i);if(i===3){running=false;tour=0;update();tourPage()}})
 all('#cams button').forEach((el,i)=>el.onclick=()=>{endTour();camera(i)})
 all('#speeds button').forEach((el,i)=>el.onclick=()=>{rate=parseFloat(el.textContent);mark('#speeds',i)})
-all('.mobile button').forEach((el,i)=>el.onclick=()=>{if(i===1){hideSides();if(tab||tour>=0)page(0);else if(a.state==='Stowed')$('release').click();else if(done())$('reset').click();else $('pause').click()}else{let target=$(i?'right':'left'),open=target.classList.contains('open');hideSides();target.classList.toggle('open',!open);draw()}})
+all('.mobile button').forEach((el,i)=>el.onclick=()=>{if(i===1){hideSides();if(tab||tour>=0||manual!==null)page(0);else if(a.state==='Stowed')$('release').click();else if(done())$('reset').click();else $('pause').click()}else{let target=$(i?'right':'left'),open=target.classList.contains('open');hideSides();target.classList.toggle('open',!open);draw()}})
 const done=()=>['Failed','Latched'].includes(a.state);
-function rewind(){endTour();running=false;a=start();bank=0;history=[[0,0,0]];forecast=predict();update()}
+function rewind(){leavePreview();endTour();running=false;a=start();bank=0;history=[[0,0,0]];forecast=predict();update()}
 function preset(i){mark('#preset',i);$('tune').classList.remove('custom');p={...base,...[{}, {k:.005,f:.012},{c:0}][i]};sync();rewind()}
 all('#preset button').forEach((el,i)=>el.onclick=()=>preset(i));
-$('reset').onclick=()=>{page(0);$('tune').open=false;preset(0);$('speeds').children[1].click();camera(0);all('aside').forEach(e=>e.scrollTop=0);$('tip').hidden=true}
+$('reset').onclick=()=>{$('names').checked=true;$('dims').checked=false;page(0);$('tune').open=false;preset(0);$('speeds').children[1].click();camera(0);all('aside').forEach(e=>e.scrollTop=0);$('tip').hidden=true}
 function release(){a.state='Releasing';a.burn=0}
-$('release').onclick=()=>{endTour();hideSides();if(done())rewind();release();running=true;last=performance.now();update()}
-$('pause').onclick=()=>{endTour();running=!running;last=performance.now();update()}
+$('release').onclick=()=>{leavePreview();endTour();hideSides();if(done())rewind();release();running=true;last=performance.now();update()}
+$('pause').onclick=()=>{leavePreview();endTour();running=!running;last=performance.now();update()}
 function tick(){advance(a);if(a.t>0)history.push([a.t,a.x,a.impact??a.w]);if(done()){running=false;if(a.impact!==null)history.push([a.t,a.x,0])}}
-$('step').onclick=()=>{endTour();running=false;if(a.state==='Stowed')release();tick();update()}
+$('step').onclick=()=>{leavePreview();endTour();running=false;if(a.state==='Stowed')release();tick();update()}
 $('step').title='Pause and advance one 0.001 s step, including the wire release.'
 function update(){
- let cos=Math.sin(a.x)*Math.cos(p.s),power=1361*.03*.3*Math.max(0,cos),M=margin(),mf=M===null?'Undefined':M===Infinity?'∞':M.toFixed(2);
+ const shown=manual??a.x;
+ $('manual').value=shown/D;$('deg').textContent=(shown/D).toFixed(1)+'°';
+ $('progress').firstElementChild.style.width=100*shown/H+'%';
+ $('dataTitle').textContent=manual!==null?'Preview':'Live data';
+ $('options').hidden=tour>=0;
+ let cos=Math.sin(shown)*Math.cos(p.s),power=1361*.03*.3*Math.max(0,cos),M=margin(),mf=M===null?'Undefined':M===Infinity?'∞':M.toFixed(2);
  let values=[a.state,a.t.toFixed(3),(a.x/D).toFixed(2),a.w.toFixed(3),torque(a.x).toFixed(5),mf,power.toFixed(2),a.impact?.toFixed(3)??'—',a.impact===null?'—':energy(a).toFixed(5)];
- readings.forEach(([id],i)=>$(id).textContent=values[i]);$('state').dataset.s=a.state;
+ if(manual!==null)values=['Manual','—',(shown/D).toFixed(2),'—',torque(shown).toFixed(5),mf,power.toFixed(2),'—','—'];
+ readings.forEach(([id],i)=>$(id).textContent=values[i]);$('state').dataset.s=values[0];
  $('release').disabled=a.state!=='Stowed'&&!done();
  $('release').innerHTML=done()?icon('reset')+'Replay':icon('play')+'Release panels';
- for(let id of ['impact','ke'])$(id).closest('.metric').hidden=a.impact===null;$('pause').disabled=done()||a.state==='Stowed';$('step').disabled=done();
+ for(let id of ['impact','ke'])$(id).closest('.metric').hidden=manual!==null||a.impact===null;$('pause').disabled=done()||a.state==='Stowed';$('step').disabled=done();
  $('pause').innerHTML=running||$('pause').disabled?icon('pause')+'Pause':icon('play')+'Resume';
- $('quick').textContent=tab||tour>=0?'Simulation':done()?'Reset':a.state==='Stowed'?'Release':running?'Pause':'Resume';
+ $('quick').textContent=tab||tour>=0||manual!==null?'Simulation':done()?'Reset':a.state==='Stowed'?'Release':running?'Pause':'Resume';
  if(tour<0){
- pose(a.x);let title={Stowed:'Panels stowed',Releasing:'Releasing the panels',Deploying:'Panels opening',Failed:'Deployment failed',Latched:'Panels latched'}[a.state];
+ pose(shown);let title={Stowed:'Panels stowed',Releasing:'Releasing the panels',Deploying:'Panels opening',Failed:'Deployment failed',Latched:'Panels latched'}[a.state];
  let caption={Stowed:'Release the burn wires to see how the springs open both panels.',Releasing:'The burn wires are clearing ('+(100-a.burn)+' ms left). The deployment clock starts when the panels are free.',Deploying:'The springs unwind and push less as the panels open. Friction and damping slow them down.',Failed:a.x?'The panels stalled before 90°. The remaining torque cannot overcome friction.':'The springs cannot overcome static friction. Try increasing stiffness.',Latched:'Both panels locked at 90°. Impact speed was '+values[7]+' rad/s per panel. Latch shock and bounce are idealised.'}[a.state];
- let html='<b>'+title+(!running&&!$('pause').disabled?' · Paused':'')+'</b>'+caption;if($('caption').innerHTML!==html)$('caption').innerHTML=html;
+ if(manual!==null){title=(spread?'Exploded view':'Manual preview')+' · '+(shown/D).toFixed(1)+'°';caption='Torque '+values[4]+' N·m · Power '+values[6]+' W per panel. The graphs keep your paused run.'}
+ let html='<b>'+title+(manual===null&&!running&&!$('pause').disabled?' · Paused':'')+'</b>'+caption;if($('caption').innerHTML!==html)$('caption').innerHTML=html;
  }else pose(tour<5?0:tour===5?.77:H);
  draw();
  if(!tab)return;
@@ -335,7 +446,7 @@ function update(){
 }
 function frame(now){
  if(running){bank+=Math.max(0,now-last)*.001*rate;while(bank>=dt&&running){tick();bank-=dt}update()}
- last=now;controls.update();renderer.render(scene,cam);requestAnimationFrame(frame)
+ last=now;controls.update();renderer.render(scene,cam);annotate();requestAnimationFrame(frame)
 }
 resize();preset(0);window.addEventListener('resize',resize);requestAnimationFrame(frame);
 </script></body></html>
