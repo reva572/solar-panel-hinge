@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spring-Driven Deployable Solar Panel Hinge</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px Arial,Helvetica,sans-serif;color:#182334;--line:#dce1e7;--orange:#f36524;--muted:#59677b;font-variant-numeric:tabular-nums}header,.row,button,.group,h2,nav{display:flex;align-items:center;gap:8px}header,.row{justify-content:space-between}header{padding:0 22px;height:70px;border-bottom:1px solid var(--line)}h1{font-size:clamp(16px,1.5vw,23px);letter-spacing:-.65px;display:flex;align-items:center;gap:12px}svg{width:17px;height:17px;flex:none;vertical-align:middle}.logo{background:#172233;border-radius:10px;padding:7px;color:#ff8548;width:38px;height:38px}button,select{font:600 13px Arial;color:inherit;border:1px solid var(--line);background:white;cursor:pointer;padding:10px;border-radius:7px;justify-content:center}button:hover,select:hover{background:#eff2f5}button:disabled{opacity:.5;cursor:default}nav{height:100%;gap:16px}nav button{height:100%;border:0;border-bottom:3px solid transparent;border-radius:0;color:var(--muted)}nav .on{border-color:var(--orange);color:#172233}#tour{margin-left:12px;height:37px;border:1px solid #bac3ce;border-radius:7px;color:#182334}
+main{display:grid;grid-template-columns:clamp(265px,21vw,330px) 1fr clamp(290px,23vw,370px);height:calc(100dvh - 70px)}aside{overflow:auto;scrollbar-width:thin;padding:0 clamp(16px,1.55vw,27px);background:#fcfdff}h2{font-size:17px;letter-spacing:-.4px;margin:0 0 19px}h2 svg{color:#e45717;width:20px;height:20px}section{padding:clamp(16px,2.6vh,30px) 0}section+section{border-top:1px solid var(--line)}select{width:100%;margin:8px 0 14px;font-weight:500;font-size:14px}button.primary{background:#f56322;color:white;border:0}button.primary:hover{background:#da4d11}#release{width:100%;font-size:15px;padding:13px}.row button{flex:1;padding:10px 4px}.actions{margin:9px 0 19px;gap:6px}.actions button{gap:5px;font-size:12px}.actions svg{width:14px}.group{background:#e9edf3;padding:3px;border-radius:8px;gap:1px}.group button{flex:1;border:0;background:none;font-size:12px;padding:7px 8px;white-space:nowrap}.group button.on,.group button:hover{background:white;box-shadow:0 1px 4px #0002}#speeds{margin-top:9px}label,.row{font-size:13px}label{display:block;margin-bottom:clamp(13px,2.35vh,30px)}output,.value{font:600 13px ui-monospace,Menlo,monospace;letter-spacing:-.4px}small{font:12px Arial;color:var(--muted);letter-spacing:0}input{appearance:none;width:100%;margin:14px 0 4px;height:5px;border-radius:5px;background:linear-gradient(to right,var(--orange) var(--v),#e1e6ed var(--v));cursor:pointer}input::-webkit-slider-thumb{appearance:none;width:15px;height:15px;border-radius:50%;background:white;border:4px solid var(--orange);box-shadow:0 1px 3px #0003}input::-moz-range-thumb{background:var(--orange);border:0}
+#stage{position:relative;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 56% 40%,#182941,#080f1d 64%,#040914);color:white}#stage>canvas{position:absolute;inset:0;cursor:grab;touch-action:none}#cams{position:absolute;top:22px;left:50%;transform:translateX(-50%);background:#101b2bee;border:1px solid #ffffff36;padding:4px}#cams button{padding:9px 13px;color:#c1cbd7}#cams .on,#cams button:hover{background:#39475c;color:white}
+#bottom{position:absolute;bottom:20px;left:5%;width:90%}#caption{padding:17px 20px;background:#111c2eeb;border:1px solid #ffffff29;border-radius:12px;line-height:1.5;color:#ccd5e2;font-size:14px}#caption b{color:white;font-size:16px;display:block;margin-bottom:4px}#hint{text-align:center;color:#a7b3c6;margin:13px auto 0;font-size:12px}#hint svg{margin:0 5px 2px 12px;width:14px}#tourNav{display:flex;justify-content:flex-end;gap:6px;margin-top:10px}#tourNav button{color:white;background:#304059;border:0;padding:8px 14px}#tourNav button:last-child{background:var(--orange)}
+#legend{display:flex;gap:20px;margin:0 3px 14px;font-size:12px;color:#d9e1ed}#legend svg{margin-right:5px}
+.metric{padding:clamp(5px,.8vh,12px) 0;color:#465369}.value{color:#182334;font-size:14px}#state{font:600 12px Arial;color:#35516e;background:#e7edf5;padding:5px 10px;border-radius:30px}#state:before{content:'●';margin-right:6px}#state[data-s=Latched]{color:#08745c;background:#d4f8ea}#state[data-s=Failed]{color:#b52919;background:#ffe5df}.chart{margin:0 0 13px;font-size:13px;font-weight:600}.chart canvas{display:block;width:100%;height:clamp(78px,9.7vh,160px);margin-top:6px}#keys{display:flex;gap:15px;color:var(--muted);font-size:12px;margin:-4px 0 18px}#keys span:before{content:'';display:inline-block;border-top:2px solid #526077;vertical-align:middle;width:19px;margin-right:6px}#keys span+span:before{border-style:dashed;border-width:2px 0 0;opacity:.6}
+#info{position:absolute;inset:0;background:#f3f6fa;color:#182334;overflow:auto;padding:5%}article{background:white;border:1px solid var(--line);padding:16px;border-radius:9px;margin-bottom:12px;line-height:1.55}article b{display:block;font-size:16px}article p{margin:6px 0;color:#526077}code{color:#ac400e}a{color:#15599a}#tip{position:fixed;background:#172336;color:white;max-width:245px;padding:10px 13px;border-radius:7px;font-size:13px;line-height:1.45;pointer-events:none;z-index:10}[hidden],.mobile{display:none!important}
+@media(max-width:1050px){header{padding:0 10px}nav{gap:0}nav button{font-size:12px;padding:6px}#cams button{padding:9px 7px}main{grid-template-columns:245px 1fr 263px}aside{padding:0 13px}}
+@media(max-width:900px){header{height:98px;flex-direction:column;gap:0;padding:0 5px}h1{font-size:clamp(12px,3.1vw,18px);margin:9px 0;gap:6px}.logo{width:30px;height:30px;padding:4px}nav{height:44px;width:100%;justify-content:center}nav button,#tour{margin:0;font-size:clamp(10px,2.7vw,13px);padding:5px}#tour svg{display:none}main{display:block;height:calc(100dvh - 150px);position:relative}#stage{height:100%}.mobile{display:flex!important;justify-content:space-around;height:52px;align-items:center}aside{position:absolute;inset:0;display:none;z-index:3;padding:0 24px}aside.open{display:block}#caption{font-size:12px;padding:10px}#hint{display:none}#bottom{bottom:12px}#cams{top:12px}#cams button{font-size:11px}#legend{margin-bottom:6px}}
+@media(min-width:901px) and (max-height:820px){
+ section{padding:14px 0}h2{margin-bottom:12px}label{margin-bottom:13px}.metric{padding:5px 0}.chart{margin-bottom:8px}.chart canvas{height:9vh}#keys{margin-bottom:12px}.actions{margin-bottom:12px}#bottom{bottom:12px}#caption{padding:12px 16px}}
+
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+aside{background:white}
+main{grid-template-columns:clamp(252px,20vw,308px) 1fr clamp(280px,22vw,346px)}
+#preset{display:grid;gap:9px}
+#preset button{gap:11px;justify-content:flex-start;text-align:left;padding:13px 10px;border-radius:12px;font-size:14px;font-weight:600;transition:background .2s,border-color .2s}
+#preset button.on{background:#fff4eb;border-color:#ff854c;box-shadow:inset 0 0 0 .5px #ff854c}
+#preset svg{width:32px;height:30px;stroke:#53657e;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.2}
+#preset .on svg{stroke:#ea5919}
+#preset small{display:block;margin-top:4px;line-height:1.3}
+#preset button:after{content:'';margin-left:auto;border:1.5px solid #c4ced9;width:12px;height:12px;border-radius:50%;flex:none}
+#preset .on:after{background:#f66c29;box-shadow:inset 0 0 0 2px #fff;border-color:#f66c29}
+#release{border-radius:10px;box-shadow:0 4px 11px #ea591921;padding:15px;background:#ed5919}
+#release:hover{background:#d7490b}
+#speeds .on{background:#24334a;color:white}
+#tune summary{list-style:none;display:flex;align-items:center;gap:9px;cursor:pointer;font-size:14px;font-weight:600;padding:15px 0;border-top:1px solid var(--line)}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'';width:7px;height:7px;border:solid #576780;border-width:0 2px 2px 0;margin-left:auto;transform:rotate(45deg)}
+details[open] summary:after{transform:rotate(225deg)}
+.custom summary:before{content:'Custom';order:1;font-size:11px;color:#b43b0e}
+#ranges{margin-top:20px}
+#sunInput .row{font-weight:600;font-size:14px}
+#sunInput .row:before{content:'☀';color:#ed8112;font-size:20px}
+#sunInput output{margin-left:auto}
+#metrics{display:grid;grid-template-columns:1fr 1fr;column-gap:9px}
+.metric{grid-column:span 2}
+.metric:has(#angle),.metric:has(#power){grid-column:span 1;grid-row:1;flex-direction:column;align-items:start;gap:5px;padding:12px;background:#f1f5fb;border-radius:11px;margin:5px 0 9px;font-size:12px}
+.metric:has(#angle){background:#fff3ea}
+#angle,#power{font:600 clamp(19px,1.65vw,26px) Arial;letter-spacing:-.8px;font-variant-numeric:tabular-nums}
+#angle{color:#c3440a}#power{color:#185599}
+#tour{background:#eef3fc;color:#244e90;border:1px solid #d4def1}
+#tour:hover{background:#dfebff}
+#caption{background:linear-gradient(108deg,#192942ed,#101c30ed);border-radius:15px}
+#caption b{display:flex;align-items:center;gap:9px}
+#caption b:before{content:'';width:8px;height:8px;background:#ff8848;box-shadow:0 0 0 4px #ff884820;border-radius:100%}
+#stage{background:radial-gradient(ellipse at 60% 41%,#213b60,#0c192f 55%,#050b17)}
+#right section{padding:clamp(12px,2vh,22px) 0}
+#right h2{margin-bottom:12px}
+#keys{margin-bottom:12px}
+@media(max-height:820px) and (min-width:901px){#preset button{padding:10px 8px}#right section{padding:12px 0}.metric{padding:4px 0}.chart canvas{height:8.8vh}.metric:has(#angle),.metric:has(#power){padding:8px;margin:0 0 4px}#right h2{margin-bottom:8px}}
+@media(max-width:1120px){#preset button{gap:7px}#preset small{font-size:11px}}
+@media(max-width:900px){#preset button{padding:10px}#left section{padding:15px 0}#tour{font-size:clamp(10px,2.6vw,13px)}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script></head>
+<body><header><h1><svg class="logo" viewBox="0 0 32 32" stroke="currentColor" fill="none" stroke-width="2"><path d="M16 2 29 9v14l-13 7L3 23V9zM3 9l13 7 13-7M16 16v14M10 6l13 7v13M9 26V13l13-7"/></svg>Spring-Driven Deployable Solar Panel Hinge</h1>
+<nav><button class="on">Simulation</button><button>How it works</button><button>Assumptions and limits</button><button id="tour" data-icon="book">Guided tour</button></nav></header>
+<main>
+<aside id="left"><section><h2>Choose a scenario</h2>
+<div id="preset">
+<button><svg viewBox="0 0 40 32"><path d="M4 26H35M5 25L27 5M14 26A10 10 0 0 0 11 19M30 20V6H17"/></svg><span>Normal<small>Full deployment</small></span></button>
+<button><svg viewBox="0 0 40 32"><path d="M4 26H35M5 23L32 17M18 4V14M13 9L18 14 23 9"/></svg><span>Weak spring<small>High friction stops motion</small></span></button>
+<button><svg viewBox="0 0 40 32"><path d="M4 26H35M5 25V4M12 5L8 11H16L12 17M20 19Q29 15 31 7M25 10L31 6 34 12"/></svg><span>No damping<small>Harder latch impact</small></span></button>
+</div></section><section>
+<button id="release" class="primary" data-icon="play">Release panels</button>
+<div class="row actions"><button id="pause" data-icon="pause">Pause</button><button id="reset" data-icon="reset">Reset</button><button id="step" data-icon="step">Step</button></div>
+<div style="font-size:13px">Playback speed</div><div id="speeds" class="group"><button>1×</button><button class="on">0.25×</button><button>0.1×</button></div></section>
+<section><div id="sunInput"></div><details id="tune"><summary data-icon="sliders">Hinge settings</summary><small>Changing these resets the motion.</small><div id="ranges"></div></details></section></aside>
+<div id="stage"><div class="group" id="cams"><button class="on">Whole satellite</button><button>Hinge close-up</button><button>Top view</button></div>
+<div id="bottom"><div id="legend"><span data-icon="sun">Sun direction</span><span data-icon="torque">Spring torque</span></div><div id="caption" aria-live="polite"></div><div id="hint"><span data-icon="mouse">Drag to orbit</span> <span data-icon="zoom">Scroll or pinch to zoom</span></div></div>
+<div id="info" hidden></div></div>
+<aside id="right"><section><h2 data-icon="pulse" style="justify-content:flex-start;margin-bottom:10px">Live data <small style="margin-left:auto">Per panel</small></h2><div id="metrics"></div></section>
+<section><h2 data-icon="graph">Motion graphs</h2><div id="keys"><span>Live</span><span>Predicted</span></div>
+<div class="chart">Angle <small>(°) vs time (s)</small><canvas></canvas></div>
+<div class="chart">Angular velocity <small>(rad/s) vs time (s)</small><canvas></canvas></div>
+<div class="chart">Spring torque <small>(N·m) vs angle (°)</small><canvas></canvas></div></section></aside>
+</main><div class="mobile"><button data-icon="control">Controls</button><button id="quick" class="primary">Release</button><button data-icon="pulse">Readouts</button></div><div id="tip" hidden></div>
+<script type="module">
+import * as T from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const $=id=>document.getElementById(id),all=s=>[...document.querySelectorAll(s)];
+const paths={book:'M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21',control:'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0M10 8l6 4-6 4z',play:'M6 3L21 12 6 21Z',pause:'M7 5v14M16 5v14',reset:'M3 4v6h6M3 10a9 9 0 1 1 2 8',step:'M4 5l11 7-11 7zM19 5v14',sliders:'M2 6h5m4 0h11M2 12h12m4 0h4M2 18h4m4 0h12M7 4v4h4V4zM14 10v4h4v-4zM6 16v4h4v-4z',pulse:'M1 12h6l3-9 4 18 3-9h6',graph:'M3 3v18h18M6 15l5-6 4 3 6-8',mouse:'M5 9a7 7 0 0 1 14 0v6a7 7 0 0 1-14 0zM12 6v4',zoom:'M2 10a8 8 0 1 0 16 0a8 8 0 1 0-16 0M16 16l6 6M6 10h8M10 6v8',sun:'M7 12a5 5 0 1 0 10 0a5 5 0 1 0-10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2',torque:'M21 12a9 9 0 1 1-3-7l2 3m0-6v6h-6'};
+function icon(k){return '<svg viewBox="0 0 24 24" fill="'+(k==='play'?'currentColor':'none')+'" stroke="'+({sun:'#ffcc56',torque:'#58e3ed'}[k]||'currentColor')+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'}
+all('[data-icon]').forEach(e=>e.insertAdjacentHTML('afterbegin',icon(e.dataset.icon)))
+// SI model. x is the opening angle, w the angular speed.
+const D=Math.PI/180,H=Math.PI/2,dt=.001,base={m:.15,k:.02,r:135*D,f:.003,c:.002,s:0};
+let p={...base};
+const inertia=()=>p.m*.1**2/3,torque=x=>p.k*(p.r-x),margin=()=>p.f?torque(H)/p.f-1:torque(H)>0?Infinity:null;
+function start(){return {x:0,w:0,t:0,loss:0,state:'Stowed',impact:null}}
+function advance(a){
+ if(a.state==='Releasing'){if(++a.burn>=100)a.state=torque(0)<=p.f?'Failed':'Deploying';return}
+ if(a.state!=='Deploying')return;
+ const I=inertia(),acc=(x,w)=>(torque(x)-p.f-p.c*w)/I;
+ if(!a.w&&torque(a.x)<=p.f){a.state='Failed';return}
+ // Implicit midpoint for a linear spring and viscous damper.
+ const speed=h=>(a.w+h*(torque(a.x)-p.f)/(2*I))/(1+h*p.c/(2*I)+h*h*p.k/(4*I));
+ let h=dt,stop=2*speed(h)<=a.w;
+ function split(test){let lo=0,hi=h;for(let i=0;i<42;i++){let u=(lo+hi)/2;if(test(u))hi=u;else lo=u}h=hi}
+ if(stop)split(u=>2*speed(u)<=a.w);
+ const hit=a.x+h*speed(h)>=H;
+ if(hit)split(u=>a.x+u*speed(u)>=H);
+ const v=speed(h);a.loss+=p.c*v*v*h;a.t+=h;a.x+=h*v;a.w=2*v-a.w;
+ if(hit){a.x=H;a.impact=a.w;a.w=0;a.state='Latched'}
+ else if(stop||(a.w<1e-7&&Math.abs(acc(a.x,a.w))<1e-6)){a.w=0;a.state='Failed'}
+}
+function predict(){let b=start();b.state='Deploying';let data=[[0,0,0]];
+ for(let i=0;b.state==='Deploying'&&i<100000;i++){advance(b);if(i%3===0||b.state!=='Deploying')data.push([b.t,b.x,b.impact??b.w])}
+ return {data,b}}
+const energy=a=>.5*inertia()*(a.impact??a.w)**2,released=a=>p.k*a.x*(p.r-a.x/2);
+// UI
+let a=start(),forecast,history,rate=.25,running=false,bank=0,tab=0,tour=-1,last=0;
+const fields=[
+['m','Panel mass','kg',.05,.35,.01,2,'Mass of one panel. More mass increases inertia and slows deployment.'],
+['k','Spring stiffness','N·m/rad',.002,.05,.001,3,'Torque per radian of spring deflection. A stiffer spring drives the panel faster.'],
+['r','Rest angle','°',90,180,1,0,'Angle where spring torque vanishes. A larger angle adds preload and increases torque.'],
+['f','Friction','N·m',0,.025,.001,3,'Dry resisting torque. Increasing it lowers margin and can stop deployment.'],
+['c','Damping','N·m·s/rad',0,.012,.0005,4,'Resistance proportional to speed. Higher damping reduces impact speed and may cause a stall.'],
+['s','Sun angle','°',0,180,1,0,'Tilt from the deployed normal toward the long axis. Increasing tilt reduces deployed power to zero at 90°.']];
+for(let [k,name,u,min,max,step,n,tip] of fields){
+ $('ranges').insertAdjacentHTML('beforeend',`<label data-tip="${tip}"><span class="row">${name}<output id="o${k}"></output></span><input aria-label="${name} (${u})" type="range" id="${k}" min="${min}" max="${max}" step="${step}"></label>`)
+ $(k).oninput=()=>{p[k]=+$(k).value*('rs'.includes(k)?D:1);sync();if(k!=='s'){mark('#preset',-1);$('tune').classList.add('custom');rewind()}else update()}
+}
+function sync(){for(let [k,name,u,min,max,step,n] of fields){let v=p[k]/('rs'.includes(k)?D:1);$(k).value=v;$(k).style.setProperty('--v',100*(v-min)/(max-min)+'%');$('o'+k).innerHTML=(+v.toFixed(n)).toFixed(k==='c'&&v%0.001>1e-8?4:Math.min(n,3))+' <small>'+u+'</small>'}}
+const readings=[
+['state','State','','Current stage. Progress ends with a latched panel or a failed deployment.'],
+['time','Time','s','Time since the wire cleared. Increasing time tracks the free motion until it stops.'],
+['angle','Angle','°','Opening from the stowed side. Larger angles bring the panel closer to the 90° latch.'],
+['velocity','Angular velocity','rad/s','Opening speed. A higher speed means more kinetic energy at the same mass.'],
+['tor','Spring torque','N·m','Opening moment. A larger moment produces more acceleration at fixed resistance.'],
+['margin','Torque margin','','Minimum spring torque divided by friction, minus one. Higher is more reserve. Inertia can carry a panel through a negative margin.'],
+['power','Power','W','Illustrative electrical output of one panel. More direct sunlight gives more power.'],
+['impact','Impact speed','rad/s','Speed just before locking. A higher value increases the energy the latch must absorb.'],
+['ke','Impact energy','J','Kinetic energy removed at lock. A larger value means more energy to dissipate.']];
+for(let [id,name,u,tip] of readings)$('metrics').insertAdjacentHTML('beforeend',`<div class="row metric" tabindex="0" data-tip="${tip}">${name}<span class="value"><span id="${id}"></span> <small>${u}</small></span></div>`)
+$('sunInput').append($('s').parentElement)
+for(let el of all('[data-tip]')){
+ function show(){let b=el.getBoundingClientRect(),t=$('tip');t.textContent=el.dataset.tip;t.hidden=false;t.style.left=Math.max(5,Math.min(innerWidth-t.offsetWidth-6,b.x))+'px';t.style.top=(b.y>t.offsetHeight+9?b.y-t.offsetHeight-6:b.bottom+6)+'px'}
+ el.onpointerenter=el.onfocusin=show;el.onpointerleave=el.onfocusout=()=> $('tip').hidden=true
+}
+document.addEventListener('scroll',()=>$('tip').hidden=true,true)
+// Geometry uses mm. Both hinges run along X.
+const stage=$('stage'),scene=new T.Scene(),V=T.Vector3,cam=new T.PerspectiveCamera(36,1,.5,6000),renderer=new T.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(2,devicePixelRatio));stage.prepend(renderer.domElement);
+const controls=new OrbitControls(cam,renderer.domElement);controls.minDistance=30;controls.maxDistance=2500;controls.enablePan=true;
+scene.add(new T.HemisphereLight(0xebf6ff,0x98b1da,1.55));
+for(let [x,y,z,i] of [[-3,5,2,2.3],[2,1,-3,2],[-2,-1,4,.45]]){let l=new T.DirectionalLight(0xffffff,i);l.position.set(x,y,z);scene.add(l)}
+for(let i=0;i<3;i++){let g=new T.BufferGeometry(),arr=[];for(let j=0;j<12000/(i+1)**2;j++)arr.push(...new V().randomDirection().multiplyScalar(3300).toArray());g.setAttribute('position',new T.Float32BufferAttribute(arr,3));scene.add(new T.Points(g,new T.PointsMaterial({size:.85+i*.58,sizeAttenuation:false,color:0xd7e6ff,transparent:true,opacity:.45+i*.2})))}
+const parts=Array.from({length:8},()=>[]),metal=0xb9c6d3,dark=0x28354a,gold=0xeaa743,black=0x101829;
+let part=0;
+function add(parent,geo,color,x,y,z){let mat=new T.MeshStandardMaterial({color,metalness:.34,roughness:.62});let m=new T.Mesh(geo,mat);parent.add(m);m.position.set(x,y,z);parts[part].push(mat);return m}
+const box=(o,x,y,z,w,h,d,c)=>add(o,new T.BoxGeometry(w,h,d),c,x,y,z);
+function rod(o,a,b,r,c,r2=r){let u=new V(...a),v=new V(...b),dir=v.clone().sub(u),mid=u.add(v).multiplyScalar(.5),m=add(o,new T.CylinderGeometry(r2,r,dir.length(),24),c,...mid.toArray());m.quaternion.setFromUnitVectors(new V(0,1,0),dir.normalize());return m}
+function line(o,points,r,c){return add(o,new T.TubeGeometry(new T.CatmullRomCurve3(points.map(v=>new V(...v))),points.length*2,r,8),c,0,0,0)}
+box(scene,0,0,0,334,94,94,dark);
+for(let s of [-1,1]){
+ for(let t of [-1,1])box(scene,0,46*s,46*t,340.5,8,8,metal);
+ for(let i=-1;i<=1;i++){
+ let x=i*108;
+ box(scene,x,s*47,0,102,2,84,0x805221);
+ for(let j=0;j<6;j++)box(scene,x-42+j*16.8,s*48,0,16.3,1,79,[0xd99533,0xf2b648,0xd89b40][j%3]);
+ for(let z of [-28,0,28])box(scene,x,s*48.7,z,100,.6,1.2,0x99631c);
+ box(scene,x,0,s*47,102,84,2,0x465772);
+ for(let t of [-1,1]){box(scene,x,s*49.3,0,125,1.4,6,metal).rotation.y=t*.656;box(scene,x,0,s*49,125,6,2,metal).rotation.z=t*.656}
+ }
+ for(let x of [-164,-54,54,164]){
+ box(scene,x,s*48,0,8,4,88,metal);box(scene,x,0,s*48,8,88,4,metal);
+ for(let z of [-46,-35,35,46])rod(scene,[x,s*50,z],[x,s*50.45,z],1.8,dark)
+ }
+ // End plate and concentric instrument aperture
+ box(scene,s*168,0,0,4,88,88,0x63738a);
+ for(let t of [-1,1]){
+ box(scene,s*168,t*45,0,4.5,7,86,metal);box(scene,s*168,0,t*45,4.5,86,7,metal);
+ for(let q of [-1,1]){rod(scene,[168*s,t*36,q*36],[170.25*s,t*36,q*36],3,black);box(scene,s*170,t*29,q*29,.5,7,7,gold)}
+ }
+ let n=0;for(let [r,c] of [[31,dark],[27,metal],[25,black],[20,0x647d9a],[18,black],[15,0x113363],[11,0x0a182f]]){rod(scene,[s*170,0,0],[s*(170.05+.03*n++),0,0],r,c)}
+ for(let j=0;j<8;j++)rod(scene,[169*s,29*Math.cos(j*Math.PI/4),29*Math.sin(j*Math.PI/4)],[170.24*s,29*Math.cos(j*Math.PI/4),29*Math.sin(j*Math.PI/4)],1.3,metal)
+}
+const wings=[],wires=[],tabs=[],coils=[];
+for(let s of [-1,1]){
+ const pivot=new T.Group();pivot.position.set(0,52,54*s);scene.add(pivot);wings.push({s,pivot});
+ part=1;box(pivot,0,-50,0,300,100,3,metal);box(pivot,0,-50,s*1.6,294,94,.5,black);
+ for(let i=0;i<12;i++)for(let j=0;j<4;j++){
+ const x=(i-5.5)*24.3,y=-50+(j-1.5)*23.2;
+ box(pivot,x,y,s*2,23.6,22.3,.6,[0x153784,0x19449d,0x173a89,0x102f76][(i*3+j)%4]);
+ for(let k of [-7,0,7])box(pivot,x+k,y,s*2.36,.24,22,.12,0x6795ce);
+ for(let t of [-1,1])box(pivot,x+t*5,y+11,s*2.4,1.5,1.7,.15,gold)
+ }
+ for(let x of [-148,148])for(let y of [-3,-50,-97])rod(pivot,[x,y,s*1.5],[x,y,s*2.5],1.3,dark);
+ part=2;let wire=new T.Group();scene.add(wire);wires.push(wire);
+ for(let x of [-7,7]){rod(wire,[x,-50,40*s],[x,-50,59*s],1.25,0xff5622);rod(wire,[x,-50,59*s],[x,-35,59*s],1.25,0xff5622)}
+ rod(wire,[-7,-35,59*s],[7,-35,59*s],1.25,0xff5622);box(wire,0,-43,59*s,10,7,3,gold);
+ part=3;rod(scene,[-154,52,s*54],[154,52,s*54],1.65,0x6b7886);
+ for(let x of [-127,0,127]){
+ box(scene,x,51,43*s,40,2,21,metal);box(pivot,x,-10,2.8*s,40,16,1.7,metal);
+ for(let t of [-1,1]){
+ rod(scene,[x+t*10,52,54*s],[x+t*20,52,54*s],4,metal);
+ rod(pivot,[x+t*9.6,0,0],[x+t*4,0,0],4,0x8293a7);
+ rod(scene,[x+14*t,52,39*s],[x+14*t,53,39*s],2,dark);
+ rod(pivot,[x+14*t,-13,3.5*s],[x+14*t,-13,4.5*s],2,dark)}
+ rod(scene,[x-3.7,52,54*s],[x+3.7,52,54*s],4,metal)
+ }
+ part=4;
+ let coil=line(scene,Array.from({length:301},(_,i)=>[-86+i*.15,52+6*Math.cos(i*Math.PI/10),s*(54+6*Math.sin(i*Math.PI/10))]),1.27,0xffab31);coils.push({s,coil,original:coil.geometry.attributes.position.array.slice()});
+ rod(scene,[-86,58,54*s],[-86,51,33*s],1.3,gold);rod(pivot,[-41,6,0],[-41,-20,s*5],1.3,gold);
+ part=5;rod(scene,[43,52,54*s],[76,52,54*s],6,0x394b63);
+ for(let x of [43,48,69,74])rod(scene,[x,52,s*54],[x+2,52,s*54],6.5,gold);
+ part=6;box(scene,-101,52,s*47,11,5,14,dark);let tabMesh=box(scene,-101,59,s*56,9,3,17,0xff6428);tabs.push(tabMesh);box(scene,-101,55,48*s,9,8,3,0xff6428);box(pivot,-101,-9,3*s,12,10,3,metal)
+}
+part=7;
+const sun=new T.ArrowHelper(new V(0,1,0),new V(65,68,-12),71,0xffc44b,15,9);scene.add(sun);sun.line.visible=false;
+ const shaft=rod(sun,[0,0,0],[0,57,0],1.4,0xffc44b);shaft.material.emissive.set(0xcf8613);
+const arc=new T.Group();scene.add(arc);arc.position.set(-63,52,54);
+let arcPt=t=>[0,32*Math.cos(t),-32*Math.sin(t)];
+let curve=line(arc,Array.from({length:61},(_,i)=>arcPt(2.9+i*.07)),1.6,0x4de4f4);
+let head=rod(arc,arcPt(7.1),arcPt(7.47),5,0x4de4f4,0);
+for(let m of [curve,head]){m.material.emissive.set(0x24cbdc);m.material.depthTest=false;m.renderOrder=5}
+function pose(x){
+ // Twist the moving end of the coil with its leaf. The anchor stays fixed.
+ for(let {s,coil,original} of coils){
+   const pos=coil.geometry.attributes.position;
+   for(let i=0;i<pos.count;i++){
+     const angle=-s*x*Math.max(0,Math.min(1,(original[3*i]+86)/45));
+     const y=original[3*i+1]-52,z=original[3*i+2]-54*s;
+     pos.setY(i,52+y*Math.cos(angle)-z*Math.sin(angle));
+     pos.setZ(i,54*s+y*Math.sin(angle)+z*Math.cos(angle));
+   }
+   pos.needsUpdate=true;coil.geometry.computeVertexNormals()
+ }
+ for(let {s,pivot} of wings)pivot.rotation.x=-s*x;
+ wires.forEach(w=>w.visible=tour>=0?tour<5:['Stowed','Releasing'].includes(a.state));
+ tabs.forEach(m=>m.position.y=x===H?58:62);
+ arc.scale.setScalar(torque(x)/torque(0));sun.setDirection(new V(Math.sin(p.s),Math.cos(p.s),0));
+}
+const views=[[[0,0,0],[-.92,.78,1],745],[[-68,49,52],[-.48,.7,1],173],[[0,0,0],[0,1,.00001],870]];
+let view=0;
+function camera(i,custom){
+ view=i;let [target,dir,d]=custom||views[i];controls.target.fromArray(target);cam.position.copy(controls.target).addScaledVector(new V(...dir).normalize(),d*Math.max(d>600?1.04:1,1.01/cam.aspect));controls.update();mark('#cams',i)
+}
+function resize(){let w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h);cam.aspect=w/h;cam.setViewOffset(w,h,0,Math.round(h*.045),w,h);cam.updateProjectionMatrix();if(view>=0)camera(view);else if(tour>=0)tourPage();draw()}
+controls.addEventListener('start',()=>{view=-1;mark('#cams',-1)})
+function draw(){
+ if(!forecast)return;
+ let end=Math.max(.1,Math.ceil(forecast.b.t*10)/10),peak=Math.max(1,Math.ceil(Math.max(...forecast.data.map(r=>r[2]))));
+ all('.chart canvas').forEach((el,i)=>{
+ let W=el.clientWidth,Ht=el.clientHeight;if(!W)return;
+ el.width=W*2;el.height=Ht*2;let c=el.getContext('2d');c.scale(2,2);
+ let maxX=i===2?90:end,maxY=[90,peak,Math.ceil(torque(0)*100)/100][i],l=i===2?43:28,r=W-13,b=Ht-20,t=8;
+ c.font='11px Arial';c.fillStyle='#5b697d';c.textAlign='right';
+ for(let j=0;j<=4;j++){
+ let y=b-(b-t)*j/4,x=l+(r-l)*j/4;c.strokeStyle='#dde3eb';c.beginPath();c.moveTo(l,y);c.lineTo(r,y);c.moveTo(x,b);c.lineTo(x,t);c.stroke();
+ if(j%2===0){c.fillText(+(maxY*j/4).toFixed(3),l-6,y+4);c.textAlign='center';c.fillText(+(maxX*j/4).toFixed(2),x,b+15);c.textAlign='right'}
+ }
+ for(let pred of [true,false]){
+ let data=pred?forecast.data:history,ink=['#e85c1a','#246bc9','#078679'][i];c.strokeStyle=c.fillStyle=ink;c.globalAlpha=pred?.63:1;c.lineWidth=pred?1.6:2.4;c.setLineDash(pred?[5,4]:[]);c.beginPath();let x,y;
+ for(let [time,angle,w] of data){x=l+(r-l)*(i===2?angle/D:time)/maxX;y=b-(b-t)*[angle/D,w,torque(angle)][i]/maxY;c.lineTo(x,y)}
+ c.stroke();if(!pred){c.beginPath();c.arc(x,y,3.4,0,7);c.fill()}
+ }
+ })
+}
+const lessons=[
+['CubeSat','The fixed 3U frame measures 100 × 100 × 340.5 mm. Two identical wings rotate about its long edges.',views[0]],
+['Stowed panel','Each blue cell array spans 300 mm along the hinge and 100 mm from pin to tip. The opening angle starts at 0°.',[[0,0,54],[-.25,.27,1],490]],
+['Burn wire','The orange loop restrains the free edge. Release clears both loops before the motion clock starts.',[[0,-41,54],[-.45,-.55,1],100]],
+['Hinge','The fixed leaf and moving leaf have interleaved knuckles. The central pin sets the rotation axis.',[[0,49,52],[-.64,.62,1],104]],
+['Torsion spring','The gold coil stores energy. Its opening torque falls as the moving leg follows the wing. Watch the cyan arrow shrink during release.',views[1]],
+['Damping','The highlighted barrel represents viscous damping. Faster motion creates more resistance. Compare the no-damping preset to see the change in impact speed.',[[59,52,54],[.65,.6,1],113]],
+['Latch','At 90° the tab locks the wing. The model saves impact speed and energy just before it sets speed to zero.',[[-101,55,55],[-.25,1,.57],102]],
+['Power','Both cell faces now point up. The yellow arrow points toward the Sun. Tilting the Sun away reduces the light collected.',[[0,0,0],[-.52,1,.45],725]]
+];
+function tourPage(){
+ let [name,body,v]=lessons[tour];camera(-1,v);pose(tour<5?0:tour===5?.77:H);
+ parts.forEach((group,i)=>group.forEach(m=>m.emissive.set(i===(tour===7?1:tour)?(tour===0?0x624019:0x993800):0)));
+ arc.visible=tour===4;sun.visible=tour===7;
+ $('caption').innerHTML=`<b>${tour+1} / 8 · ${name}</b>${body}<div id="tourNav"><button id="exit">Exit tour</button><button id="back" ${tour?'':'disabled'}>Back</button><button id="next">${tour===7?'Finish':'Next'}</button></div>`;
+ $('exit').onclick=endTour;$('back').onclick=()=>{tour--;tourPage()};$('next').onclick=()=>{if(++tour===8)endTour();else tourPage()};
+ $('hint').textContent='Tour preview · Simulation paused'
+}
+function endTour(){if(tour<0)return;tour=-1;parts.flat().forEach(m=>m.emissive.set(0));arc.visible=sun.visible=true;$('hint').innerHTML=icon('mouse')+'Drag to orbit '+icon('zoom')+'Scroll or pinch to zoom';camera(0);update()}
+function mark(sel,i){all(sel+' button').forEach((e,j)=>{e.classList.toggle('on',i===j);e.setAttribute('aria-pressed',i===j)})}
+function hideSides(){all('aside').forEach(e=>e.classList.remove('open'))}
+function page(i){endTour();hideSides();tab=i;mark('nav',i);$('info').hidden=!i;$('info').scrollTop=0;update()}
+all('nav button').forEach((el,i)=>el.onclick=()=>{page(i===3?0:i);if(i===3){running=false;tour=0;update();tourPage()}})
+all('#cams button').forEach((el,i)=>el.onclick=()=>{endTour();camera(i)})
+all('#speeds button').forEach((el,i)=>el.onclick=()=>{rate=parseFloat(el.textContent);mark('#speeds',i)})
+all('.mobile button').forEach((el,i)=>el.onclick=()=>{if(i===1){hideSides();if(tab||tour>=0)page(0);else if(a.state==='Stowed')$('release').click();else if(done())$('reset').click();else $('pause').click()}else{let target=$(i?'right':'left'),open=target.classList.contains('open');hideSides();target.classList.toggle('open',!open);draw()}})
+const done=()=>['Failed','Latched'].includes(a.state);
+function rewind(){endTour();running=false;a=start();bank=0;history=[[0,0,0]];forecast=predict();update()}
+function preset(i){mark('#preset',i);$('tune').classList.remove('custom');p={...base,...[{}, {k:.005,f:.012},{c:0}][i]};sync();rewind()}
+all('#preset button').forEach((el,i)=>el.onclick=()=>preset(i));
+$('reset').onclick=()=>{page(0);$('tune').open=false;preset(0);$('speeds').children[1].click();camera(0);all('aside').forEach(e=>e.scrollTop=0);$('tip').hidden=true}
+function release(){a.state='Releasing';a.burn=0}
+$('release').onclick=()=>{endTour();hideSides();if(done())rewind();release();running=true;last=performance.now();update()}
+$('pause').onclick=()=>{endTour();running=!running;last=performance.now();update()}
+function tick(){advance(a);if(a.t>0)history.push([a.t,a.x,a.impact??a.w]);if(done()){running=false;if(a.impact!==null)history.push([a.t,a.x,0])}}
+$('step').onclick=()=>{endTour();running=false;if(a.state==='Stowed')release();tick();update()}
+$('step').title='Pause and advance one 0.001 s step, including the wire release.'
+function update(){
+ let cos=Math.sin(a.x)*Math.cos(p.s),power=1361*.03*.3*Math.max(0,cos),M=margin(),mf=M===null?'Undefined':M===Infinity?'∞':M.toFixed(2);
+ let values=[a.state,a.t.toFixed(3),(a.x/D).toFixed(2),a.w.toFixed(3),torque(a.x).toFixed(5),mf,power.toFixed(2),a.impact?.toFixed(3)??'—',a.impact===null?'—':energy(a).toFixed(5)];
+ readings.forEach(([id],i)=>$(id).textContent=values[i]);$('state').dataset.s=a.state;
+ $('release').disabled=a.state!=='Stowed'&&!done();
+ $('release').innerHTML=done()?icon('reset')+'Replay':icon('play')+'Release panels';
+ for(let id of ['impact','ke'])$(id).closest('.metric').hidden=a.impact===null;$('pause').disabled=done()||a.state==='Stowed';$('step').disabled=done();
+ $('pause').innerHTML=running||$('pause').disabled?icon('pause')+'Pause':icon('play')+'Resume';
+ $('quick').textContent=tab||tour>=0?'Simulation':done()?'Reset':a.state==='Stowed'?'Release':running?'Pause':'Resume';
+ if(tour<0){
+ pose(a.x);let title={Stowed:'Panels stowed',Releasing:'Releasing the panels',Deploying:'Panels opening',Failed:'Deployment failed',Latched:'Panels latched'}[a.state];
+ let caption={Stowed:'Release the burn wires to see how the springs open both panels.',Releasing:'The burn wires are clearing ('+(100-a.burn)+' ms left). The deployment clock starts when the panels are free.',Deploying:'The springs unwind and push less as the panels open. Friction and damping slow them down.',Failed:a.x?'The panels stalled before 90°. The remaining torque cannot overcome friction.':'The springs cannot overcome static friction. Try increasing stiffness.',Latched:'Both panels locked at 90°. Impact speed was '+values[7]+' rad/s per panel. Latch shock and bounce are idealised.'}[a.state];
+ let html='<b>'+title+(!running&&!$('pause').disabled?' · Paused':'')+'</b>'+caption;if($('caption').innerHTML!==html)$('caption').innerHTML=html;
+ }else pose(tour<5?0:tour===5?.77:H);
+ draw();
+ if(!tab)return;
+ let info=$('info'),I=inertia(),ts=torque(a.x),net=ts-p.f-p.c*a.w;
+ let sections=tab===1?[
+ ['Inertia about the pin','I = mL² / 3','One uniform panel has mass m = '+p.m+' kg and length L = 0.10 m from hinge to tip.','I = '+I.toFixed(7)+' kg·m²'],
+ ['Opening torque','Tₛ = k(θᵣₑₛₜ − θ)','Stiffness k = '+p.k+' N·m/rad. Rest angle = '+p.r.toFixed(4)+' rad. Opening θ = '+a.x.toFixed(5)+' rad.','Tₛ = '+values[4]+' N·m'],
+ ['Motion while opening','Iα = Tₛ − T<sub>f</sub> − cω','Angular velocity ω = '+values[3]+' rad/s. Friction T<sub>f</sub> = '+p.f+' N·m opposes motion. Damping c = '+p.c+' N·m·s/rad gives '+(p.c*a.w).toFixed(5)+' N·m of drag. At rest, friction can balance the spring up to its limit.','α = '+(a.state==='Deploying'?Math.max(a.w?-Infinity:0,net/I):0).toFixed(3)+' rad/s² '+(a.state==='Deploying'?'':'(stationary)')],
+ ['Static torque margin','M = k(θᵣₑₛₜ − π/2) / T<sub>f</sub> − 1','Minimum spring torque is '+torque(H).toFixed(5)+' N·m. Positive margin means spring torque exceeds dry friction throughout. Momentum can carry a panel through a negative margin.','M = '+mf+' (unitless)'+(!p.f?' · zero friction, 0/0 is undefined':'')],
+ ['Energy per panel','ΔU = ½k[(θᵣₑₛₜ)² − (θᵣₑₛₜ − θ)²]','K = ½Iω², friction loss = T<sub>f</sub>θ, damping loss = ∫cω² dt. At lock we retain the pre-impact energy for this balance.','Released '+released(a).toFixed(6)+' J = '+energy(a).toFixed(6)+' J kinetic + '+(p.f*a.x).toFixed(6)+' J friction + '+a.loss.toFixed(6)+' J damping'],
+ ['Sunlight and power','P = 1361 A × 0.30 × max(0, cos φ)','Irradiance is 1361 W/m², area A = 0.030 m² and efficiency is 30%. Sun tilt β = '+(p.s/D).toFixed(1)+'° is toward the hinge axis. Both cell normals give cos φ = sin θ cos β.','Incidence φ = '+(Math.acos(cos)/D).toFixed(2)+'° · P = '+values[6]+' W per panel']
+ ]:[
+ ['Teaching model','', 'The numbers are assumed, not flight data. The fixed spacecraft cannot recoil. Gravity, flexibility, hinge inertia and panel thickness in the inertia calculation are neglected.'],
+ ['Release and motion','','The wire clears in an illustrative 0.100 s, excluded from deployment time. Both panels are identical and move together. Friction has equal static and sliding limits. Damping is linear. A fixed 0.001 s midpoint step is shortened at stop or impact.'],
+ ['Ideal latch','','At 90° the latch instantly removes all kinetic energy. Shock and bounce are idealised. Impact energy does not predict peak force. Hardware details and clearances are schematic.'],
+ ['Power','','Shadowing, temperature, conversion losses beyond the assumed efficiency and orbital variation are ignored. The arrow points toward the Sun.'],
+ ['Graphs','','Dashed curves predict the complete run with the current parameters. Solid curves show the simulation up to now. The vertical drop at lock represents instantaneous stopping.'],
+ ['Background reading','','<a href="https://www.nasa.gov/smallsat-institute/sst-soa/structures-materials-and-mechanisms/" target="_blank" rel="noopener">NASA, Small Spacecraft Technology: Structures, Materials, and Mechanisms ↗</a>']
+ ];
+ info.innerHTML='<h2>'+(tab===1?'How it works':'Assumptions and limits')+'</h2>'+sections.map(([name,eq,desc,val])=>'<article><b>'+name+'</b>'+eq+'<p>'+desc+'</p><code>'+(val||'')+'</code></article>').join('')
+}
+function frame(now){
+ if(running){bank+=Math.max(0,now-last)*.001*rate;while(bank>=dt&&running){tick();bank-=dt}update()}
+ last=now;controls.update();renderer.render(scene,cam);requestAnimationFrame(frame)
+}
+resize();preset(0);window.addEventListener('resize',resize);requestAnimationFrame(frame);
+</script></body></html>
