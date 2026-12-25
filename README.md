@@ -19,13 +19,13 @@ Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) in a WebGL-capable browser
 ## A three-minute demonstration
 
 1. Start **Guided tour**. Point out the orange restraint at the free edge, then the pin and gold spring. The tour pauses the run and uses illustrative poses. Readouts remain attached to the paused run. Exit returns to the simulation.
-2. Choose **Normal**, then **0.1×** for a slow demonstration. Press **Release panels** to clear the burn wires. The yellow arrow points toward the Sun. The cyan arc shows opening torque as a fraction of its starting value. Watch it shrink even as the panel gains speed.
-3. Press **Pause** in the centre of the 3D view during motion. The angle gauge freezes at the current opening. Press **Resume** to continue. **Step** advances one millisecond and leaves playback paused. **How it works** substitutes current numbers into the equations. Resume and compare the saved impact speed with the zero speed after locking.
+2. Choose **Normal**. The default **0.025×** speed stretches the opening motion to about 9.6 seconds. Press **Release panels** to clear the burn wires. The yellow arrow points toward the Sun. The cyan arc shows opening torque as a fraction of its starting value. Watch it shrink even as the panel gains speed.
+3. Use the central **Release / Pause / Resume** button or press **Space** during motion. The angle gauge freezes at the current opening. Press **Resume** to continue. **Step** advances one millisecond and leaves playback paused. **How it works** substitutes current numbers into the equations. Resume and compare the saved impact speed with the zero speed after locking.
 4. Choose **Top**. Tilt the Sun to 60°. Each deployed panel produces half its face-on power. Drag to orbit and scroll or pinch to zoom.
 5. Compare **No damping** with **Normal**. Removing damping raises impact energy from about 20 to 45 mJ per panel. Then release **Weak spring**. Its starting torque is only 0.01178 N·m against 0.012 N·m of friction.
 6. To show a *partway* stall, start from Normal, open **Hinge settings** and set friction to 0.021 N·m and damping to 0.006 N·m·s/rad. The panels open to about 74.85° before stopping.
 
-Use **Replay** after a run to repeat it with the same settings. Open **Hinge settings** to change mass, stiffness, rest angle, friction or damping. Mechanical edits re-stow both panels. Sun tilt and playback speed can change during a run. Reset restores the Normal defaults, 0.25× playback, initial camera, graphs and readouts. On small screens use the bottom buttons to show or hide each side panel. Hover or focus a parameter or readout for help.
+Use **Replay** after a run to repeat it with the same settings. Open **Hinge settings** to change mass, stiffness, rest angle, friction or damping. Mechanical edits re-stow both panels. Sun tilt and playback speed can change during a run. Reset restores the Normal defaults, 0.025× playback, initial camera, graphs and readouts. On small screens use the bottom buttons to show or hide each side panel. Hover or focus a parameter or readout for help.
 
 ## What the model calculates
 
@@ -48,7 +48,7 @@ The minimum torque is at 90°. Static margin **M = k(θᵣ − π/2)/F − 1** i
 
 ### Timing and energy
 
-The illustrative wire delay lasts 0.100 simulated seconds. The motion clock begins when the restraints clear. An accumulator converts elapsed frame time at the chosen playback speed into fixed 0.001 s steps. The dashed curves are a separate prediction from the same solver. The solid curves show the actual simulated history.
+The illustrative wire delay lasts 0.100 simulated seconds. It plays at a minimum of 0.25× so the wait before motion stays under half a second. The motion clock begins when the restraints clear. An accumulator converts elapsed frame time at the chosen playback speed into fixed 0.001 s steps. The dashed curves are a separate prediction from the same solver. The solid curves show the actual simulated history.
 
 For each step h the implicit midpoint method solves for midpoint speed
 

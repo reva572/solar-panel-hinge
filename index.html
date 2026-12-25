@@ -116,6 +116,13 @@ input{background:linear-gradient(to right,var(--orange) var(--v),#304961 var(--v
  #stagePause{width:98px;font-size:13px;gap:4px}
 }
 @container (max-width:340px){#hud #legend{display:none}#stagePause{position:static;transform:none}}
+#speeds button{padding:8px 3px;font-size:12px}
+#stagePause{width:142px;height:48px;font-size:16px}
+#stagePause[data-active=true]{background:#ffcf73;border-color:#ffe3a4;color:#241b0a}
+#stagePause[data-active=true]:hover{background:#ffe3a4}
+#caption{min-height:95px}
+@container (max-width:520px){#stagePause{width:104px;font-size:14px}}
+@media(max-width:900px){#caption{min-height:86px}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script></head>
 <body><header><h1><svg class="logo" viewBox="0 0 32 32" stroke="currentColor" fill="none" stroke-width="2"><path d="M16 2 29 9v14l-13 7L3 23V9zM3 9l13 7 13-7M16 16v14M10 6l13 7v13M9 26V13l13-7"/></svg>Spring-Driven Deployable Solar Panel Hinge</h1>
@@ -129,7 +136,7 @@ input{background:linear-gradient(to right,var(--orange) var(--v),#304961 var(--v
 </div></section><section>
 <button id="release" class="primary" data-icon="play">Release panels</button>
 <div class="row actions"><button id="pause" data-icon="pause">Pause</button><button id="reset" data-icon="reset">Reset</button><button id="step" data-icon="step">Step</button></div>
-<div style="font-size:13px">Playback speed</div><div id="speeds" class="group"><button>1×</button><button class="on">0.25×</button><button>0.1×</button></div></section>
+<div style="font-size:13px">Playback speed</div><div id="speeds" class="group"><button>1×</button><button>0.25×</button><button>0.1×</button><button class="on" title="Slow demonstration · about 10 seconds of motion">0.025×</button></div></section>
 <section id="inspect"><label data-tip="Move the wings by hand. Higher angles open the panels farther without changing the recorded run."><span class="row">Manual angle <output id="deg">0°</output></span><input id="manual" type="range" min="0" max="90" step=".1" value="0"><small><span>0° folded</span><span>90° open</span></small></label><button hidden id="return">Return to simulation</button></section>
 <section><div id="sunInput"></div><details id="tune"><summary data-icon="sliders">Hinge settings</summary><small>Changing these resets the motion.</small><div id="ranges"></div></details></section></aside>
 <div id="stage"><div class="group" id="cams"><button class="on">Overview</button><button>Hinge</button><button>Top</button><button>Front</button><button>Side</button><button>Latch</button></div>
@@ -183,7 +190,7 @@ function predict(){let b=start();b.state='Deploying';let data=[[0,0,0]];
  return {data,b}}
 const energy=a=>.5*inertia()*(a.impact??a.w)**2,released=a=>p.k*a.x*(p.r-a.x/2);
 // UI
-let a=start(),forecast,history,rate=.25,running=false,bank=0,tab=0,tour=-1,last=0;
+let a=start(),forecast,history,rate=.025,running=false,bank=0,tab=0,tour=-1,last=0;
 const fields=[
 ['m','Panel mass','kg',.05,.35,.01,2,'Mass of one panel. More mass increases inertia and slows deployment.'],
 ['k','Spring stiffness','N·m/rad',.002,.05,.001,3,'Torque per radian of spring deflection. A stiffer spring drives the panel faster.'],
@@ -425,11 +432,21 @@ const done=()=>['Failed','Latched'].includes(a.state);
 function rewind(){leavePreview();endTour();running=false;a=start();bank=0;history=[[0,0,0]];forecast=predict();update()}
 function preset(i){mark('#preset',i);$('tune').classList.remove('custom');p={...base,...[{}, {k:.005,f:.012},{c:0}][i]};sync();rewind()}
 all('#preset button').forEach((el,i)=>el.onclick=()=>preset(i));
-$('reset').onclick=()=>{$('names').checked=true;$('dims').checked=false;page(0);$('tune').open=false;preset(0);$('speeds').children[1].click();camera(0);all('aside').forEach(e=>e.scrollTop=0);$('tip').hidden=true}
+$('reset').onclick=()=>{$('names').checked=true;$('dims').checked=false;page(0);$('tune').open=false;preset(0);$('speeds').children[3].click();camera(0);all('aside').forEach(e=>e.scrollTop=0);$('tip').hidden=true}
 function release(){a.state='Releasing';a.burn=0}
 $('release').onclick=()=>{leavePreview();endTour();hideSides();if(done())rewind();release();running=true;last=performance.now();update()}
 $('pause').onclick=()=>{leavePreview();endTour();running=!running;last=performance.now();update()}
-$('stagePause').onclick=()=>$('pause').click();
+const playback=$('stagePause');
+playback.onclick=()=>$(done()||a.state==='Stowed'?'release':'pause').click();
+document.addEventListener('keydown',e=>{
+ if(e.code!=='Space'||e.altKey||e.ctrlKey||e.metaKey||tab||tour>=0||manual!==null)return;
+ if(e.target.closest('input,textarea,select,summary,a,button:not(#release):not(#stagePause):not(#pause):not(#quick)'))return;
+ e.preventDefault();
+ if(!e.repeat)playback.click()
+});
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden&&running){running=false;update()}
+});
 function tick(){advance(a);if(a.t>0)history.push([a.t,a.x,a.impact??a.w]);if(done()){running=false;if(a.impact!==null)history.push([a.t,a.x,0])}}
 $('step').onclick=()=>{leavePreview();endTour();running=false;if(a.state==='Stowed')release();tick();update()}
 $('step').title='Pause and advance one 0.001 s step, including the wire release.'
@@ -448,16 +465,22 @@ function update(){
  for(let id of ['impact','ke'])$(id).closest('.metric').hidden=manual!==null||a.impact===null;$('pause').disabled=done()||a.state==='Stowed';$('step').disabled=done();
  $('pause').innerHTML=running||$('pause').disabled?icon('pause')+'Pause':icon('play')+'Resume';
  const mid=$('stagePause');
- mid.disabled=$('pause').disabled||manual!==null||tour>=0;
- mid.hidden=manual!==null||tour>=0||done();
- if(mid.textContent!==$('pause').textContent)mid.innerHTML=$('pause').innerHTML;
- mid.title=mid.disabled?'Release the panels to start':running?'Pause at this angle':'Continue from this angle';
+ mid.disabled=false;
+ mid.hidden=manual!==null||tour>=0;
+ const action=done()?'Replay':a.state==='Stowed'?'Release':running?'Pause':'Resume';
+ if(mid.textContent!==action)mid.innerHTML=icon(done()?'reset':running?'pause':'play')+action;
+ mid.dataset.active=running;
+ mid.title=action+' · Space';
  $('quick').textContent=tab||tour>=0||manual!==null?'Simulation':done()?'Reset':a.state==='Stowed'?'Release':running?'Pause':'Resume';
  if(tour<0){
  pose(shown);let title={Stowed:'Panels stowed',Releasing:'Releasing the panels',Deploying:'Panels opening',Failed:'Deployment failed',Latched:'Panels latched'}[a.state];
- let caption={Stowed:'Release the burn wires to see how the springs open both panels.',Releasing:'The burn wires are clearing ('+(100-a.burn)+' ms left). The deployment clock starts when the panels are free.',Deploying:'The springs unwind and push less as the panels open. Friction and damping slow them down.',Failed:a.x?'The panels stalled before 90°. The remaining torque cannot overcome friction.':'The springs cannot overcome static friction. Try increasing stiffness.',Latched:'Both panels locked at 90°. Impact speed was '+values[7]+' rad/s per panel. Latch shock and bounce are idealised.'}[a.state];
+ let caption={Stowed:'Press Release to cut the burn wires. Click Pause or press Space to freeze the motion.',Releasing:'The burn wires are clearing ('+(100-a.burn)+' ms left). The deployment clock starts when the panels are free.',Deploying:'The springs unwind as the panels open. Click Pause or press Space to inspect this angle.',Failed:a.x?'The panels stalled before 90°. The remaining torque cannot overcome friction.':'The springs cannot overcome static friction. Try increasing stiffness.',Latched:'Both panels locked at 90°. Impact speed was '+values[7]+' rad/s per panel. Latch shock and bounce are idealised.'}[a.state];
  if(manual!==null){title=(spread?'Exploded view':'Manual preview')+' · '+(shown/D).toFixed(1)+'°';caption='Torque '+values[4]+' N·m · Power '+values[6]+' W per panel. The graphs keep your paused run.'}
- let html='<b>'+title+(manual===null&&!running&&!$('pause').disabled?' · Paused':'')+'</b>'+caption;if($('caption').innerHTML!==html)$('caption').innerHTML=html;
+ if(manual===null&&a.state==='Deploying'&&!running){
+ title='Paused at '+(a.x/D).toFixed(2)+'°';
+ caption='The spring still delivers '+values[4]+' N·m. Resume to continue from here.';
+}
+ let html='<b>'+title+(manual===null&&!running&&a.state==='Releasing'?' · Paused':'')+'</b>'+caption;if($('caption').innerHTML!==html)$('caption').innerHTML=html;
  }else pose(tour<5?0:tour===5?.77:H);
  draw();
  if(!tab)return;
@@ -480,7 +503,16 @@ function update(){
  info.innerHTML='<h2>'+(tab===1?'How it works':'Assumptions and limits')+'</h2>'+sections.map(([name,eq,desc,val])=>'<article><b>'+name+'</b>'+eq+'<p>'+desc+'</p><code>'+(val||'')+'</code></article>').join('')
 }
 function frame(now){
- if(running){bank+=Math.max(0,now-last)*.001*rate;while(bank>=dt&&running){tick();bank-=dt}update()}
+ if(running){
+   // Accumulate real seconds. Keep the illustrative wire delay brief at slow speeds.
+   bank+=Math.max(0,now-last)*.001;
+   while(running){
+     const interval=dt/(a.state==='Releasing'?Math.max(.25,rate):rate);
+     if(bank<interval)break;
+     bank-=interval;tick()
+   }
+   update()
+ }
  last=now;controls.update();renderer.render(scene,cam);annotate();requestAnimationFrame(frame)
 }
 resize();preset(0);window.addEventListener('resize',resize);requestAnimationFrame(frame);
