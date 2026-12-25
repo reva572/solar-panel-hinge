@@ -98,6 +98,24 @@ input{background:linear-gradient(to right,var(--orange) var(--v),#304961 var(--v
 @media(max-width:1100px){#cams button{font-size:11px;padding:8px 6px}}
 @media(max-width:900px){header{height:98px}main{height:calc(100dvh - 150px)}#options{top:58px;gap:3px}#options label{font-size:11px;padding:6px}#cams button{padding:8px 5px}#caption{padding:9px 12px}}
 @media(max-width:365px){#cams button{padding:8px 3px;font-size:10px}#options label{padding:4px}}
+
+#hud{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}
+#hud #legend{margin:0;display:grid;gap:4px;font-size:11px}
+#dial{display:flex;align-items:center;gap:10px;padding:6px 12px;background:#07182bec;border:1px solid #365571;border-radius:12px}
+#dial svg{width:34px;height:34px}
+#dial small{display:block;color:#c4d9eb;font-size:11px}
+#stageAngle{color:#68f4dd;font-size:19px;font-weight:650;line-height:1.1;display:block;min-width:68px}
+#stagePause{position:absolute;left:50%;transform:translateX(-50%);width:116px;height:44px;border-radius:24px;background:#57e4cf;color:#072534;border:1px solid #8cfff1;box-shadow:0 3px 15px #0004;font-size:14px}
+#stagePause:hover{background:#a0ffef}
+#stagePause svg{stroke-width:3}
+#stagePause:disabled{opacity:1;background:#112941;color:#93abc4;border-color:#355170;box-shadow:none}
+#stage{container-type:inline-size}
+@container (max-width:520px){
+ #hud #legend{font-size:10px}#legend svg{width:13px;margin-right:3px}
+ #dial{gap:4px;padding:5px}#dial svg{width:24px}#dial small{font-size:10px}#stageAngle{font-size:16px;min-width:59px}
+ #stagePause{width:98px;font-size:13px;gap:4px}
+}
+@container (max-width:340px){#hud #legend{display:none}#stagePause{position:static;transform:none}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script></head>
 <body><header><h1><svg class="logo" viewBox="0 0 32 32" stroke="currentColor" fill="none" stroke-width="2"><path d="M16 2 29 9v14l-13 7L3 23V9zM3 9l13 7 13-7M16 16v14M10 6l13 7v13M9 26V13l13-7"/></svg>Spring-Driven Deployable Solar Panel Hinge</h1>
@@ -116,7 +134,15 @@ input{background:linear-gradient(to right,var(--orange) var(--v),#304961 var(--v
 <section><div id="sunInput"></div><details id="tune"><summary data-icon="sliders">Hinge settings</summary><small>Changing these resets the motion.</small><div id="ranges"></div></details></section></aside>
 <div id="stage"><div class="group" id="cams"><button class="on">Overview</button><button>Hinge</button><button>Top</button><button>Front</button><button>Side</button><button>Latch</button></div>
 <svg id="labels" aria-hidden="true"></svg><div id="options"><label><input type="checkbox" checked id="names">Part labels</label><label><input type="checkbox" id="dims">Dimensions</label><label><input type="checkbox" id="explode">Exploded view</label></div>
-<div id="bottom"><div id="legend"><span data-icon="sun">Sun direction</span><span data-icon="torque">Spring torque</span></div><div id="caption" aria-live="polite"></div><div id="hint"><span data-icon="mouse">Drag to orbit</span> <span data-icon="zoom">Scroll or pinch to zoom</span></div></div>
+<div id="bottom"><div id="hud">
+<div id="dial" tabindex="0" data-tip="Angle from the folded position. Larger angles bring each panel closer to its 90° latch.">
+<svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+<path d="M5 35V5H35M5 35A30 30 0 0 0 35 5" stroke="#56718a" stroke-width="1.6" stroke-dasharray="3 2"/>
+<path id="sector" fill="#4adecb42" stroke="#55cfbe"/>
+<path id="arm" d="M5 5V35" stroke="#64f5da" stroke-width="3.8" stroke-linecap="round"/>
+<circle cx="5" cy="5" r="3" fill="white"/></svg>
+<div><small>Panel angle</small><span id="stageAngle">0.00°</span></div></div>
+<button id="stagePause" disabled></button><div id="legend"><span data-icon="sun">Sun direction</span><span data-icon="torque">Spring torque</span></div></div><div id="caption" aria-live="polite"></div><div id="hint"><span data-icon="mouse">Drag to orbit</span> <span data-icon="zoom">Scroll or pinch to zoom</span></div></div>
 <div id="info" hidden></div></div>
 <aside id="right"><section><h2 data-icon="pulse" style="justify-content:flex-start;margin-bottom:10px"><span id="dataTitle">Live data</span> <small style="margin-left:auto">Per panel</small></h2><div id="progress" data-tip="Fraction of the 90° travel completed. A full bar means the panel is open."><div></div></div><div id="metrics"></div></section>
 <section><h2 data-icon="graph">Motion graphs</h2><div id="keys"><span>Live</span><span>Predicted</span></div>
@@ -324,6 +350,9 @@ let curve=line(arc,Array.from({length:61},(_,i)=>arcPt(2.9+i*.07)),1.6,0x4de4f4)
 let head=rod(arc,arcPt(7.1),arcPt(7.47),5,0x4de4f4,0);
 for(let m of [curve,head]){m.material.emissive.set(0x24cbdc);m.material.depthTest=false;m.renderOrder=5}
 function pose(x){
+ $('stageAngle').textContent=(x/D).toFixed(2)+'°';
+ $('arm').setAttribute('transform','rotate('+(-x/D)+' 5 5)');
+ $('sector').setAttribute('d','M5 5V35A30 30 0 0 0 '+(5+30*Math.sin(x))+' '+(5+30*Math.cos(x))+'Z');
  // Twist the moving end of the coil with its leaf. The anchor stays fixed.
  for(let {s,coil,original} of coils){
    const pos=coil.geometry.attributes.position;
@@ -400,6 +429,7 @@ $('reset').onclick=()=>{$('names').checked=true;$('dims').checked=false;page(0);
 function release(){a.state='Releasing';a.burn=0}
 $('release').onclick=()=>{leavePreview();endTour();hideSides();if(done())rewind();release();running=true;last=performance.now();update()}
 $('pause').onclick=()=>{leavePreview();endTour();running=!running;last=performance.now();update()}
+$('stagePause').onclick=()=>$('pause').click();
 function tick(){advance(a);if(a.t>0)history.push([a.t,a.x,a.impact??a.w]);if(done()){running=false;if(a.impact!==null)history.push([a.t,a.x,0])}}
 $('step').onclick=()=>{leavePreview();endTour();running=false;if(a.state==='Stowed')release();tick();update()}
 $('step').title='Pause and advance one 0.001 s step, including the wire release.'
@@ -417,6 +447,11 @@ function update(){
  $('release').innerHTML=done()?icon('reset')+'Replay':icon('play')+'Release panels';
  for(let id of ['impact','ke'])$(id).closest('.metric').hidden=manual!==null||a.impact===null;$('pause').disabled=done()||a.state==='Stowed';$('step').disabled=done();
  $('pause').innerHTML=running||$('pause').disabled?icon('pause')+'Pause':icon('play')+'Resume';
+ const mid=$('stagePause');
+ mid.disabled=$('pause').disabled||manual!==null||tour>=0;
+ mid.hidden=manual!==null||tour>=0||done();
+ if(mid.textContent!==$('pause').textContent)mid.innerHTML=$('pause').innerHTML;
+ mid.title=mid.disabled?'Release the panels to start':running?'Pause at this angle':'Continue from this angle';
  $('quick').textContent=tab||tour>=0||manual!==null?'Simulation':done()?'Reset':a.state==='Stowed'?'Release':running?'Pause':'Resume';
  if(tour<0){
  pose(shown);let title={Stowed:'Panels stowed',Releasing:'Releasing the panels',Deploying:'Panels opening',Failed:'Deployment failed',Latched:'Panels latched'}[a.state];

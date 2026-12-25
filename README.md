@@ -20,7 +20,7 @@ Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/) in a WebGL-capable browser
 
 1. Start **Guided tour**. Point out the orange restraint at the free edge, then the pin and gold spring. The tour pauses the run and uses illustrative poses. Readouts remain attached to the paused run. Exit returns to the simulation.
 2. Choose **Normal**, then **0.1×** for a slow demonstration. Press **Release panels** to clear the burn wires. The yellow arrow points toward the Sun. The cyan arc shows opening torque as a fraction of its starting value. Watch it shrink even as the panel gains speed.
-3. Pause during motion. **Step** advances one millisecond and leaves playback paused. **How it works** substitutes current numbers into the equations. Resume and compare the saved impact speed with the zero speed after locking.
+3. Press **Pause** in the centre of the 3D view during motion. The angle gauge freezes at the current opening. Press **Resume** to continue. **Step** advances one millisecond and leaves playback paused. **How it works** substitutes current numbers into the equations. Resume and compare the saved impact speed with the zero speed after locking.
 4. Choose **Top**. Tilt the Sun to 60°. Each deployed panel produces half its face-on power. Drag to orbit and scroll or pinch to zoom.
 5. Compare **No damping** with **Normal**. Removing damping raises impact energy from about 20 to 45 mJ per panel. Then release **Weak spring**. Its starting torque is only 0.01178 N·m against 0.012 N·m of friction.
 6. To show a *partway* stall, start from Normal, open **Hinge settings** and set friction to 0.021 N·m and damping to 0.006 N·m·s/rad. The panels open to about 74.85° before stopping.
