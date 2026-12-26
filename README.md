@@ -1,5 +1,7 @@
 # Spring-Driven Deployable Solar Panel Hinge
 
+**[Open the live 3D simulation](https://reva572.github.io/solar-panel-hinge/)**
+
 ## Run locally
 
 Open a terminal in the folder containing `index.html` and run
